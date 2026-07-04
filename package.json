@@ -1,0 +1,19 @@
+{
+  "name": "shardmanager",
+  "version": "1.0.0",
+  "description": "A sharded key-value store using consistent hashing, with re-sharding and a CQRS command/query split",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "demo": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
