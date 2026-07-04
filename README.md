@@ -40,14 +40,17 @@ each, for an even spread). To find a key's owner, you hash the key to a point
 on the ring and walk clockwise to the first node point you hit.
 
 ```
-            key-1 ─┐        ┌─ walk clockwise ─┐
-                   ▼        ▼                   ▼
-        ╭────────────────────────────────────────────╮
-        │   ·b·      ·a·        ·c·      ·b·     ·a·   │   ← ring points
-        ╰────────────────────────────────────────────╯   (a, b, c interleaved)
-                   │                          │
-              key-1 lands here,          key-1's owner:
-              nearest point clockwise    node-c
+   the ring is the hash space, 0 ──── clockwise ────▶ wraps back to 0
+
+              key-1                     key-2
+                │                         │
+      ┌─────────▼─────────────────────────▼──────────────────┐
+      │  ·a·   ·c·    ·b·    ·a·    ·c·    ·b·    ·a·    ·c·   │  ← each node
+      └──────────┬─────────────────────────┬──────────────────┘    sits at many
+                 │ first point              │ first point           points
+                 │ clockwise → node-c       │ clockwise → node-b
+                 ▼                          ▼
+            key-1 lives on node-c      key-2 lives on node-b
 ```
 
 Because ownership is decided by where you land on the ring, adding a node only
